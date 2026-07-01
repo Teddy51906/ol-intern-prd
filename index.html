@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intern Priority PRD — Summer 2026 · Optimistic Labs</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violet-deep:#3D2FD4; --violet:#7C6DF5; --violet-light:#B0A6FA; --violet-pale:#ECEAFE;
+  --paper:#F8F6F2; --ink:#111111; --warm-gray:#9E9589; --card:#FFFFFF;
+  --ink-soft:rgba(17,17,17,.82);
+  --hair:rgba(124,109,245,.20);
+  --serif:'Playfair Display',Georgia,serif;
+  --head:'Anton','Arial Narrow',Impact,sans-serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --done:#2E9E5B; --blocked:#C4542E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;letter-spacing:.01em}
+.em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--violet)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--violet-deep);color:#fff;padding:16px 28px;display:flex;align-items:center;gap:16px}
+.nav .mark{width:26px;height:26px;flex:none}
+.nav .name{font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:.02em}
+.nav .tag{margin-left:auto;font-size:12px;color:rgba(255,255,255,.7);font-family:var(--sans)}
+
+/* hero */
+.hero{max-width:900px;margin:0 auto;padding:72px 28px 32px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violet);margin-bottom:18px}
+.hero h1{font-size:clamp(36px,6vw,64px);margin-bottom:18px}
+.hero p.lead{font-size:19px;color:var(--ink-soft);max-width:62ch;margin-bottom:8px}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-pill{font-size:12px;font-weight:600;color:var(--violet-deep);background:var(--violet-pale);border-radius:999px;padding:7px 14px}
+
+/* progress */
+.progress-wrap{max-width:900px;margin:0 auto;padding:0 28px 40px}
+.progress-card{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:22px 26px}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.progress-top h3{font-size:15px;font-family:var(--sans);font-weight:600}
+.progress-top span{font-size:13px;color:var(--warm-gray)}
+.bar{height:10px;border-radius:999px;background:var(--violet-pale);overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--violet-deep),var(--violet));border-radius:999px;transition:width .4s var(--ease);width:0%}
+
+/* filters */
+.filters{max-width:900px;margin:0 auto;padding:0 28px 24px;display:flex;gap:10px;flex-wrap:wrap}
+.filter-btn{font-family:var(--sans);font-weight:500;font-size:13px;border:1px solid var(--hair);background:var(--card);color:var(--ink-soft);border-radius:999px;padding:9px 18px;cursor:pointer;transition:all .2s}
+.filter-btn:hover{border-color:var(--violet)}
+.filter-btn.active{background:var(--violet-deep);color:#fff;border-color:var(--violet-deep)}
+
+/* items */
+.list{max-width:900px;margin:0 auto;padding:0 28px 100px;display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--hair);border-radius:16px;overflow:hidden;transition:border-color .2s}
+.item.status-done{border-color:rgba(46,158,91,.35)}
+.item.status-blocked{border-color:rgba(196,84,46,.35)}
+.item-head{display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer}
+.rank{font-family:var(--head);font-size:22px;color:var(--violet-light);width:34px;flex:none}
+.item-title-wrap{flex:1;min-width:0}
+.item-title{font-family:var(--sans);font-weight:600;font-size:16px;color:var(--ink)}
+.item-sub{font-size:13px;color:var(--warm-gray);margin-top:2px}
+.badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 10px;flex:none}
+.badge.priority{background:var(--violet-pale);color:var(--violet-deep)}
+.badge.next{background:#EFE9DD;color:var(--warm-gray)}
+.badge.blocked{background:#FBEAE3;color:var(--blocked)}
+.chev{width:20px;height:20px;flex:none;color:var(--violet);transition:transform .25s var(--ease)}
+.item.open .chev{transform:rotate(180deg)}
+.item-body{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
+.item-body-inner{padding:0 22px 24px 72px;border-top:1px solid var(--hair)}
+.item-body-inner{padding-top:18px}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.field h4{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet-deep);margin-bottom:6px}
+.field p{font-size:14.5px;color:var(--ink-soft);max-width:64ch}
+.field ul{padding-left:18px;font-size:14.5px;color:var(--ink-soft)}
+.field ul li{margin-bottom:4px}
+.status-row{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.status-btn{font-family:var(--sans);font-weight:500;font-size:12.5px;border:1px solid var(--hair);background:var(--paper);border-radius:999px;padding:8px 14px;cursor:pointer;transition:all .15s}
+.status-btn:hover{border-color:var(--violet)}
+.status-btn.active-todo.selected{background:var(--warm-gray);color:#fff;border-color:var(--warm-gray)}
+.status-btn.active-progress.selected{background:var(--violet);color:#fff;border-color:var(--violet)}
+.status-btn.active-done.selected{background:var(--done);color:#fff;border-color:var(--done)}
+.status-btn.active-blocked.selected{background:var(--blocked);color:#fff;border-color:var(--blocked)}
+
+footer{max-width:900px;margin:0 auto;padding:0 28px 80px;font-size:12.5px;color:var(--warm-gray)}
+footer .em{color:var(--violet)}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="20" cy="20" r="18" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+    <circle cx="20" cy="20" r="12" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>
+    <path d="M20 6C12.3 6 6 12.3 6 20" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <span class="name">OPTIMISTIC LABS</span>
+  <span class="tag">Internal · Draft PRD · Not for distribution</span>
+</div>
+
+<div class="hero">
+  <div class="eyebrow"><span>★</span> Product Requirements Document</div>
+  <h1>Intern priority list, <span class="em">turned into a plan.</span></h1>
+  <p class="lead">Summer 2026 workstream for the intern team — six priority initiatives and five follow-on items, each scoped with goals, requirements, and success criteria so anyone picking this up knows exactly what "done" means.</p>
+  <div class="meta-row">
+    <span class="meta-pill">Owner: Teddy Schwarz</span>
+    <span class="meta-pill">Cycle: Summer 2026</span>
+    <span class="meta-pill">Status: Draft v1</span>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-card">
+    <div class="progress-top">
+      <h3>Overall progress</h3>
+      <span id="progress-label">0 of 11 shipped</span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+  </div>
+</div>
+
+<div class="filters" id="filters">
+  <button class="filter-btn active" data-filter="all">All (11)</button>
+  <button class="filter-btn" data-filter="priority">Priority</button>
+  <button class="filter-btn" data-filter="next">Next</button>
+  <button class="filter-btn" data-filter="blocked">Blocked</button>
+</div>
+
+<div class="list" id="list"></div>
+
+<footer>
+  Click any item to expand scope. Status choices save locally in your browser — <span class="em">this is a working doc</span>, not the live OL site.
+</footer>
+
+<script>
+const ITEMS = [
+  {
+    id: "website-update", group: "priority", title: "Update OL website before Faith Lab launches",
+    sub: "Website · Design",
+    problem: "The public site needs to be launch-ready before Faith Lab goes live, since it's the first thing prospective lab leaders and partners will see.",
+    goals: ["Ship a homepage that clearly explains what Optimistic Labs is and what a 'lab' is","Give Faith Lab a dedicated, credible page ahead of its own launch","Keep brand system (violet ramp, Anton/Playfair/Inter type, ripple motif) consistent across pages"],
+    requirements: ["Homepage, Faith Lab page, and Become a Lab Leader page live on the same brand system","Working nav, mobile menu, and CTA routing to a real booking link","No placeholder copy or broken links at launch"],
+    metrics: "Site is live at the production domain with zero placeholder content, and Faith Lab has a page a partner would be comfortable sharing."
+  },
+  {
+    id: "faith-lab-launch", group: "priority", title: "Launch Faith Lab",
+    sub: "Program launch",
+    problem: "Faith Lab is the first fully-formed lab and needs to go from 'in formation' to publicly live, with a lab leader in place and a page to point people to.",
+    goals: ["Get Faith Lab publicly discoverable and joinable","Support lab leader Aliza Goodman with the materials she needs to launch"],
+    requirements: ["Faith Lab page live with leader bio, mission, and a way to get involved","Booking/contact path that actually reaches someone","Internal handoff so Aliza can run point without needing engineering support"],
+    metrics: "Faith Lab has its first outside signups/inquiries within 30 days of launch."
+  },
+  {
+    id: "leader-onboarding", group: "priority", title: "Business Building Project — Lab Leader Onboarding & Management",
+    sub: "Ops · Program design",
+    problem: "As more labs come online (Impact, Policy, Sports), there's no repeatable process for bringing on a lab leader or managing them once they're in.",
+    goals: ["Define a standard onboarding path for a new lab leader","Give OL a simple way to track lab leader status, milestones, and check-ins"],
+    requirements: ["Documented onboarding checklist (intake → agreement → launch)","A lightweight system to track each lab leader's stage (ties into CRM work below)","Clear escalation path when a lab leader needs support"],
+    metrics: "A new lab leader can be onboarded end-to-end using the documented process without ad hoc hand-holding."
+  },
+  {
+    id: "contract-compliance", group: "priority", title: "Create recurring contract compliance process",
+    sub: "Ops · Legal",
+    problem: "Lab leader and partner contracts need ongoing compliance checks (renewals, terms, deliverables) and right now there's no recurring process for it.",
+    goals: ["Make sure no contract lapses or falls out of compliance unnoticed","Reduce this from a one-off scramble to a standing process"],
+    requirements: ["A tracked list of active contracts with key dates (start, renewal, expiration)","A recurring reminder/review cadence (e.g. monthly or quarterly)","Clear owner for follow-up when something needs action"],
+    metrics: "Zero missed renewal or compliance deadlines for one full quarter after rollout."
+  },
+  {
+    id: "crm", group: "priority", title: "Improve CRM / people-tracking situation",
+    sub: "Ops · Tooling",
+    problem: "People — prospective lab leaders, partners, community members — aren't tracked consistently, making follow-up and reporting harder than it should be.",
+    goals: ["One source of truth for contacts and their stage in the pipeline","Reduce manual re-entry across tools"],
+    requirements: ["Evaluate current CRM/tracking setup and gaps","Consolidate or configure a single tracking system for people + status","Connect intake sources (forms, referrals) into it directly"],
+    metrics: "Any team member can answer 'where does this person stand with us' in under a minute using the system."
+  },
+  {
+    id: "community", group: "blocked", title: "Build/manage online community", blockedNote: "Not ready yet — pending conversations with Seth and Liz.",
+    sub: "Community · Blocked",
+    problem: "There's appetite for an online community around the labs, but scope and ownership haven't been decided yet.",
+    goals: ["Get alignment with Seth and Liz on what the community is for and who runs it","Avoid building tooling before the concept is settled"],
+    requirements: ["Hold scoping conversations with Seth and Liz","Only after alignment: pick a platform and define moderation/ownership"],
+    metrics: "Not applicable until scoping conversations happen — this item is intentionally paused."
+  },
+  {
+    id: "intake-automation", group: "next", title: "Automate portions of the Lab Leader intake",
+    sub: "Automation",
+    problem: "Lab leader intake is currently manual, which slows down onboarding and creates inconsistency between leads.",
+    goals: ["Cut manual steps out of the intake process","Make intake consistent regardless of who's running it"],
+    requirements: ["Map current intake steps end-to-end","Identify which steps can be automated (forms, routing, follow-up emails)","Wire automation into the CRM/tracking system above"],
+    metrics: "Time from first contact to onboarding-ready drops measurably vs. today's manual process."
+  },
+  {
+    id: "content-marketing", group: "next", title: "Build out content/marketing plans + automate",
+    sub: "Marketing",
+    problem: "There's no standing content or marketing plan, so growth depends on ad hoc effort rather than a repeatable system.",
+    goals: ["Establish a content cadence across channels","Reduce manual publishing overhead over time"],
+    requirements: ["Draft a content plan (channels, cadence, themes) aligned to brand voice","Identify what can be scheduled/automated vs. needs a human touch"],
+    metrics: "A documented content calendar exists and at least one channel is publishing on a fixed cadence."
+  },
+  {
+    id: "podcasts-media", group: "next", title: "Find podcasts/media opportunities",
+    sub: "PR · Growth",
+    problem: "OL and its lab leaders aren't yet showing up in podcasts or media, which limits reach beyond direct outreach.",
+    goals: ["Build a pipeline of relevant media opportunities","Get lab leaders in front of new audiences"],
+    requirements: ["Research podcasts/outlets aligned with OL's audience and labs","Build an outreach list with a simple pitch template"],
+    metrics: "At least one booked media appearance or podcast interview per quarter."
+  },
+  {
+    id: "form-to-substack", group: "next", title: "Route website form submissions to Substack + cross-follow invite",
+    sub: "Automation",
+    problem: "When someone submits a form on the site, there's no automatic path to get them onto the Substack or invited to follow OL elsewhere.",
+    goals: ["Turn every form submission into a subscriber automatically","Prompt new subscribers to follow OL on other channels"],
+    requirements: ["Connect form submissions to Substack (API or Zapier-style automation)","Add a follow-up step inviting the subscriber to other channels"],
+    metrics: "100% of form submissions land in Substack within minutes, with no manual entry."
+  },
+  {
+    id: "quiz", group: "next", title: "Add quiz to website",
+    sub: "Website · Engagement",
+    problem: "The site doesn't have an interactive way for visitors to self-identify which lab or path fits them, which is a missed engagement and lead-capture opportunity.",
+    goals: ["Increase time-on-site and engagement","Use quiz results as a soft lead-capture mechanism"],
+    requirements: ["Design a short quiz (3-6 questions) that routes to a recommended lab or next step","Capture email optionally at the results step","Match quiz visual design to brand system"],
+    metrics: "Quiz is live on the homepage and produces a measurable number of completions per week."
+  }
+];
+
+const list = document.getElementById('list');
+const STORAGE_KEY = 'ol-prd-status-v1';
+const statuses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+function saveStatuses(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(statuses)); }
+
+function groupLabel(g, blockedNote){
+  if(g === 'priority') return '<span class="badge priority">Priority</span>';
+  if(g === 'blocked') return '<span class="badge blocked">Blocked</span>';
+  return '<span class="badge next">Next</span>';
+}
+
+function render(){
+  list.innerHTML = '';
+  ITEMS.forEach((item, i) => {
+    const status = statuses[item.id] || (item.group === 'blocked' ? 'blocked' : 'todo');
+    const el = document.createElement('div');
+    el.className = 'item status-' + status;
+    el.dataset.group = item.group;
+    el.innerHTML = `
+      <div class="item-head" data-toggle="${item.id}">
+        <div class="rank">${String(i+1).padStart(2,'0')}</div>
+        <div class="item-title-wrap">
+          <div class="item-title">${item.title}</div>
+          <div class="item-sub">${item.sub}</div>
+        </div>
+        ${groupLabel(item.group)}
+        <svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="item-body" id="body-${item.id}">
+        <div class="item-body-inner">
+          ${item.blockedNote ? `<div class="field"><h4>Blocked</h4><p>${item.blockedNote}</p></div>` : ''}
+          <div class="field"><h4>Problem</h4><p>${item.problem}</p></div>
+          <div class="field"><h4>Goals</h4><ul>${item.goals.map(g=>`<li>${g}</li>`).join('')}</ul></div>
+          <div class="field"><h4>Requirements</h4><ul>${item.requirements.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+          <div class="field"><h4>Success metric</h4><p>${item.metrics}</p></div>
+          <div class="status-row" data-status-row="${item.id}">
+            <button class="status-btn active-todo ${status==='todo'?'selected':''}" data-status="todo">Not started</button>
+            <button class="status-btn active-progress ${status==='progress'?'selected':''}" data-status="progress">In progress</button>
+            <button class="status-btn active-done ${status==='done'?'selected':''}" data-status="done">Done</button>
+            <button class="status-btn active-blocked ${status==='blocked'?'selected':''}" data-status="blocked">Blocked</button>
+          </div>
+        </div>
+      </div>
+    `;
+    list.appendChild(el);
+  });
+
+  list.querySelectorAll('.item-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const item = head.closest('.item');
+      const body = item.querySelector('.item-body');
+      const isOpen = item.classList.contains('open');
+      list.querySelectorAll('.item.open').forEach(o => { o.classList.remove('open'); o.querySelector('.item-body').style.maxHeight = null; });
+      if(!isOpen){ item.classList.add('open'); body.style.maxHeight = body.scrollHeight + 'px'; }
+    });
+  });
+
+  list.querySelectorAll('.status-row').forEach(row => {
+    const id = row.dataset.statusRow;
+    row.querySelectorAll('.status-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        statuses[id] = btn.dataset.status;
+        saveStatuses();
+        render();
+        applyFilter(currentFilter);
+        updateProgress();
+      });
+    });
+  });
+
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = ITEMS.length;
+  const done = ITEMS.filter(i => (statuses[i.id] || (i.group==='blocked'?'blocked':'todo')) === 'done').length;
+  document.getElementById('progress-label').textContent = `${done} of ${total} shipped`;
+  document.getElementById('bar-fill').style.width = (done/total*100) + '%';
+}
+
+let currentFilter = 'all';
+function applyFilter(filter){
+  currentFilter = filter;
+  document.querySelectorAll('.item').forEach(el => {
+    el.style.display = (filter === 'all' || el.dataset.group === filter) ? '' : 'none';
+  });
+}
+
+document.getElementById('filters').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-btn');
+  if(!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilter(btn.dataset.filter);
+});
+
+render();
+</script>
+</body>
+</html>
