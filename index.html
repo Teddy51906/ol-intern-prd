@@ -69,6 +69,11 @@ h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;letter-spacing
 .badge.priority{background:var(--violet-pale);color:var(--violet-deep)}
 .badge.next{background:#EFE9DD;color:var(--warm-gray)}
 .badge.blocked{background:#FBEAE3;color:var(--blocked)}
+.status-badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 10px;flex:none}
+.status-badge.todo{background:#EFEAE3;color:var(--warm-gray)}
+.status-badge.progress{background:var(--violet-pale);color:var(--violet)}
+.status-badge.done{background:rgba(46,158,91,.14);color:var(--done)}
+.status-badge.blocked{background:#FBEAE3;color:var(--blocked)}
 .chev{width:20px;height:20px;flex:none;color:var(--violet);transition:transform .25s var(--ease)}
 .item.open .chev{transform:rotate(180deg)}
 .item-body{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
@@ -242,6 +247,11 @@ function groupLabel(g, blockedNote){
   return '<span class="badge next">Next</span>';
 }
 
+const STATUS_LABELS = { todo: 'Not started', progress: 'In progress', done: 'Done', blocked: 'Blocked' };
+function statusLabel(status){
+  return `<span class="status-badge ${status}">${STATUS_LABELS[status]}</span>`;
+}
+
 function render(){
   list.innerHTML = '';
   ITEMS.forEach((item, i) => {
@@ -257,6 +267,7 @@ function render(){
           <div class="item-sub">${item.sub}</div>
         </div>
         ${groupLabel(item.group)}
+        ${statusLabel(status)}
         <svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="item-body" id="body-${item.id}">
